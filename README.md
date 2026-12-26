@@ -16,11 +16,20 @@ Complete this table after training the baseline model (Problem 2). Include the s
 
 | Model | Validation PPL ↓ | Test PPL ↓ | Parameters |
 | :--- | ---: | ---: | ---: |
-| Baseline (Problem 2) | [TODO] | [TODO] | [TODO] |
+| Baseline (Problem 2) | 8.18 | 8.06 | 4,902,400 |
 
 **Report:** [Final report PDF](report/final_report.pdf) (create the `report/` directory yourself).
 
 **Best checkpoint:** [best.pt](runs/baseline/best.pt)
+
+**Reproduction commands:**
+
+```bash
+python train.py --out runs/baseline --device auto
+python evaluate.py --checkpoint runs/baseline/best.pt --split val
+python evaluate.py --checkpoint runs/baseline/best.pt --split test
+python sample.py --checkpoint runs/baseline/best.pt --prompt "Once upon a time"
+```
 
 ### PPL (Perplexity)
 
